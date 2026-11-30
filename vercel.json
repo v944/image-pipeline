@@ -8,60 +8,6 @@
       "has": [{ "type": "host", "value": "www.imagepipeline.art" }],
       "destination": "https://imagepipeline.art",
       "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "ref" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "source" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "utm_source" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "utm_medium" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "utm_campaign" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "utm_term" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "utm_content" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "fbclid" }],
-      "destination": "/:path",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "query", "key": "gclid" }],
-      "destination": "/:path",
-      "permanent": true
     }
   ],
   "rewrites": [
