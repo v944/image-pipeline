@@ -47,8 +47,13 @@ try {
   const builtJs = /<script type="module"[^>]*src="([^"]+)"/.exec(template)?.[1] ?? null;
   if (!builtJs) throw new Error("Не найден script type=module в dist/index.html");
 
-  // SPA-шелл для noindex-роутов (/editor, /s/:id) и несовпавших путей
-  writeFileSync(join(root, "dist/app.html"), template);
+  // SPA-шелл для noindex-роутов (/editor, /s/:id) и несовпавших путей;
+  // noindex в самом шелле — /app.html и случайные пути не должны индексироваться как дубли
+  const shell = template.replace(
+    /<meta name="description" content="[^"]*"\s*\/>/,
+    (m) => `${m}\n    <meta name="robots" content="noindex, nofollow" />`
+  );
+  writeFileSync(join(root, "dist/app.html"), shell);
 
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
